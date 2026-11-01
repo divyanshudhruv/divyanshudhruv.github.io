@@ -5,7 +5,15 @@
 		"build": {
 			"dependsOn": ["^build"],
 			"inputs": ["$TURBO_DEFAULT$", ".env*"],
-			"outputs": ["dist/**", ".next/**", "!.next/cache/**"]
+			"outputs": ["dist/**", ".next/**", "!.next/cache/**"],
+			"env": [
+				"NEXT_PUBLIC_POSTHOG_KEY",
+				"POSTHOG_PROJECT_ID",
+				"POSTHOG_PERSONAL_API_KEY",
+				"SPOTIFY_CLIENT_ID",
+				"SPOTIFY_CLIENT_SECRET",
+				"SPOTIFY_REFRESH_TOKEN"
+			]
 		},
 		"lint": {
 			"dependsOn": ["^lint"]
