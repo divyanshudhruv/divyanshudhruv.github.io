@@ -1,6 +1,5 @@
-import { HoverExpand_001 } from "@homepage/ui/skiper-ui/hover-expand";
+import { HoverExpand } from "@homepage/ui/skiper-ui/hover-expand";
 import { Column, Flex } from "@once-ui-system/core";
-import { ProjectCard } from "@/components/project-card";
 import { ProjectsBlock } from "@/components/projects-block";
 import { ActionRow } from "@/components/section-ui/action-row";
 import {
@@ -10,6 +9,21 @@ import {
 } from "@/components/section-ui/section-heading";
 import { projectsData } from "@/content/projects";
 import { socials } from "@/content/socials";
+
+/** First few projects, at gallery resolution (the list uses `size=96`). */
+const galleryImages = projectsData.slice(0, 8).flatMap((project) => {
+	const src = project.imageUrl;
+	if (!src) {
+		return [];
+	}
+	return [
+		{
+			src: src.replace(/size=\d+/, "size=512"),
+			alt: project.title,
+			code: project.title,
+		},
+	];
+});
 
 export default function ProjectsSection({ id }: { id: string }) {
 	return (
@@ -21,18 +35,9 @@ export default function ProjectsSection({ id }: { id: string }) {
 			<Column fillWidth marginTop={1}>
 				<ProjectsBlock projects={projectsData} />
 			</Column>
-			{/* <Flex fillWidth marginTop={1}>
-				<HoverExpand_001
-					images={projectsData.map((p) => ({
-						src: p.imageUrl ?? "",
-						alt: p.title,
-						code: p.title,
-					}))}
-				/>{" "}
-			</Flex>{" "} */}
-			{/* <Flex fillWidth marginTop={1}>
-				<ProjectCard />
-			</Flex> */}
+			<Flex fillWidth marginTop={1}>
+				<HoverExpand images={galleryImages} />
+			</Flex>
 			<ActionRow
 				buttons={[
 					{

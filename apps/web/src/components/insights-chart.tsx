@@ -25,6 +25,8 @@ export function ViewChart() {
 				data={chartData}
 				status={status}
 				loadingLabel="Loading insights…"
+				aspectRatio="3 / 1"
+				style={{ maxHeight: 300, minHeight: 220 }}
 				yDomainTween
 				animationDuration={1100}
 				animationEasing="cubic-bezier(0.85, 0, 0.15, 1)"

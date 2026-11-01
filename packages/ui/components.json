@@ -22,6 +22,6 @@
 		"hooks": "@homepage/ui/hooks"
 	},
 	"registries": {
-		"@skiper-ui": "https://skiper-ui.com/registry/{name}.json"
+		"@skiper-ui": "https://skiper-ui.com/r/{name}.json"
 	}
 }

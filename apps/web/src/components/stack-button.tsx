@@ -16,7 +16,6 @@ function extractDomain(url: string): string | null {
 interface StackButtonProps {
 	url: string;
 	label: string;
-	color?: string;
 	overrideMediaUrl?: string;
 }
 
@@ -46,7 +45,9 @@ export function StackButton({
 				fitWidth
 				fitHeight
 				className={cn(
-					"h-[32px] rounded-lg border-2 bg-border p-1.5 font-medium text-foreground text-xs transition-all hover:border-foreground/20 hover:bg-muted dark:hover:bg-accent-foreground/10",
+					"h-8 rounded-lg bg-border p-1.5 font-medium text-foreground text-xs",
+					"transition-colors duration-200 ease-out",
+					"hover:bg-black/10 dark:hover:bg-black/30",
 				)}
 				padding={0.25}
 				gap={0.5}

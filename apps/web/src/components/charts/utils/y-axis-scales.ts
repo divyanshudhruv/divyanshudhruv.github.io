@@ -67,7 +67,7 @@ function buildYScalesForLines({
 	if (!scales[DEFAULT_Y_AXIS_ID]) {
 		scales[DEFAULT_Y_AXIS_ID] = scaleLinear({
 			range: [innerHeight, 0],
-			domain: [0, 100],
+			domain: [0, 1],
 			nice: true,
 		});
 	}
@@ -92,7 +92,7 @@ export function buildYScalesFromDomains({
 		const domain =
 			domainsByAxis[axisId] ??
 			domainsByAxis[DEFAULT_Y_AXIS_ID] ??
-			([0, 100] as [number, number]);
+			([0, 1] as [number, number]);
 		scales[axisId] = scaleLinear({
 			range: [innerHeight, 0],
 			domain,
@@ -102,7 +102,7 @@ export function buildYScalesFromDomains({
 	if (!scales[DEFAULT_Y_AXIS_ID]) {
 		scales[DEFAULT_Y_AXIS_ID] = scaleLinear({
 			range: [innerHeight, 0],
-			domain: domainsByAxis[DEFAULT_Y_AXIS_ID] ?? [0, 100],
+			domain: domainsByAxis[DEFAULT_Y_AXIS_ID] ?? [0, 1],
 		});
 	}
 

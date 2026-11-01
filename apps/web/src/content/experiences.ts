@@ -4,7 +4,7 @@ export const experiences: Experience[] = [
 	{
 		company: "Dopler",
 		role: "Summer Intern",
-		logo: "/dopler.jpeg",
+		logo: "/dopler.webp",
 		url: "#",
 		startDate: "Jul 26",
 		endDate: "Now",
@@ -30,7 +30,7 @@ export const experiences: Experience[] = [
 	{
 		company: "Next Bench",
 		role: "Software Engineer",
-		logo: "/next-bench.jpeg",
+		logo: "/next-bench.webp",
 		url: "https://nextbench.school",
 		startDate: "Feb 25",
 		endDate: "Jan 26",

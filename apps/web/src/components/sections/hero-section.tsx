@@ -43,6 +43,7 @@ export default function HeroSection({ id }: { id: string }) {
 			direction="column"
 			horizontal="start"
 			vertical="start"
+			align="left"
 			fillWidth
 			gap={1}
 		>
@@ -56,7 +57,6 @@ export default function HeroSection({ id }: { id: string }) {
 						fill
 						className="object-cover"
 						sizes="128px"
-						unoptimized
 					/>
 				</div>
 				<div className="size-[128px] overflow-hidden rounded-2xl">
@@ -66,7 +66,6 @@ export default function HeroSection({ id }: { id: string }) {
 						width={128}
 						height={128}
 						className="size-full object-cover"
-						unoptimized
 					/>
 				</div>
 			</Flex>
@@ -81,7 +80,8 @@ export default function HeroSection({ id }: { id: string }) {
 			<Text
 				variant="label-default-xl"
 				onBackground="neutral-weak"
-				className="font-medium opacity-70"
+				align="left"
+				className="font-medium opacity-85"
 			>
 				<b>
 					Hi lol, I am an 18 y/o developer who is passionate about building
@@ -94,10 +94,16 @@ export default function HeroSection({ id }: { id: string }) {
 				fillWidth
 				fitHeight
 				direction="row"
+				horizontal="start"
 				gap={1}
 				m={{ direction: "column-reverse" }}
 			>
-				<Row center gap={1} className="transition-colors duration-400">
+				<Row
+					gap={1}
+					horizontal="start"
+					vertical="center"
+					className="transition-colors duration-400"
+				>
 					<PremiumButton
 						text="Github"
 						className="w-fit"

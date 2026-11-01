@@ -29,7 +29,6 @@ export default function SkillsSection({ id }: { id: string }) {
 									key={item.label}
 									url={item.url}
 									label={item.label}
-									color={item.color ?? cat.parentColor}
 									overrideMediaUrl={item.overrideMediaUrl}
 								/>
 							))}

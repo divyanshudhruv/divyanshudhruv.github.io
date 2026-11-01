@@ -246,11 +246,17 @@ export default function CrowdCanvas({
 			availablePeeps.push(peep);
 		};
 
+		const reduceMotionQuery = window.matchMedia(
+			"(prefers-reduced-motion: reduce)",
+		);
+		let reduceMotion = reduceMotionQuery.matches;
+
 		const render = () => {
 			if (!canvas) return;
+			const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 			ctx.clearRect(0, 0, canvas.width, canvas.height);
 			ctx.save();
-			ctx.scale(devicePixelRatio, devicePixelRatio);
+			ctx.scale(dpr, dpr);
 
 			crowd.forEach((peep) => {
 				peep.render(ctx);
@@ -261,10 +267,11 @@ export default function CrowdCanvas({
 
 		const resize = () => {
 			if (!canvas) return;
+			const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 			stage.width = canvas.clientWidth;
 			stage.height = canvas.clientHeight;
-			canvas.width = stage.width * devicePixelRatio;
-			canvas.height = stage.height * devicePixelRatio;
+			canvas.width = stage.width * dpr;
+			canvas.height = stage.height * dpr;
 
 			crowd.forEach((peep) => {
 				peep.walk.kill();
@@ -275,23 +282,66 @@ export default function CrowdCanvas({
 			availablePeeps.push(...allPeeps);
 
 			initCrowd();
+			if (reduceMotion) render();
+		};
+
+		let tickerOn = false;
+		const startTicker = () => {
+			if (tickerOn) return;
+			gsap.ticker.add(render);
+			tickerOn = true;
+		};
+		const stopTicker = () => {
+			if (!tickerOn) return;
+			gsap.ticker.remove(render);
+			tickerOn = false;
+		};
+
+		let isVisible = false;
+		const syncTicker = () => {
+			if (reduceMotion) {
+				stopTicker();
+				return;
+			}
+			if (isVisible && !document.hidden) startTicker();
+			else stopTicker();
 		};
 
 		const init = () => {
 			createPeeps();
 			resize();
-			gsap.ticker.add(render);
+			syncTicker();
 		};
 
 		img.onload = init;
 		img.src = config.src;
 
+		const observer = new IntersectionObserver(
+			([entry]) => {
+				isVisible = entry.isIntersecting;
+				syncTicker();
+			},
+			{ threshold: 0 },
+		);
+		observer.observe(canvas);
+
 		const handleResize = () => resize();
+		const handleVisibility = () => syncTicker();
+		const handleReduceMotion = (event: MediaQueryListEvent) => {
+			reduceMotion = event.matches;
+			syncTicker();
+		};
+
 		window.addEventListener("resize", handleResize);
+		document.addEventListener("visibilitychange", handleVisibility);
+		reduceMotionQuery.addEventListener("change", handleReduceMotion);
 
 		return () => {
+			observer.disconnect();
 			window.removeEventListener("resize", handleResize);
-			gsap.ticker.remove(render);
+			document.removeEventListener("visibilitychange", handleVisibility);
+			reduceMotionQuery.removeEventListener("change", handleReduceMotion);
+			stopTicker();
 			crowd.forEach((peep) => {
 				if (peep.walk) peep.walk.kill();
 			});

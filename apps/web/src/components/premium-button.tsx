@@ -36,7 +36,7 @@ const PremiumButton = ({
 			)}
 		>
 			<Box boxColor={boxColor} pattern={pattern} />
-			<span className="font-medium text-background">{text}</span>
+			<span className="font-medium text-white dark:text-background">{text}</span>
 		</Tag>
 	);
 };

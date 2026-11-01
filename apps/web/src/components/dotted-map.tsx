@@ -1,5 +1,3 @@
-"use memo";
-
 import { cn } from "@homepage/ui/lib/utils";
 import type * as React from "react";
 import { createMap } from "svg-dotted-map";

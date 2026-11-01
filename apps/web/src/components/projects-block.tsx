@@ -30,12 +30,11 @@ export function ProjectsBlock({ projects = [] }: ProjectsBlockProps) {
 				<Row fillWidth center gap={0.65} className="overflow-hidden">
 					<div className="size-[48px] shrink-0 overflow-hidden rounded-xl">
 						<Image
-							src="https://i.pinimg.com/736x/ed/a9/3e/eda93eef7541d94a899a717a6753666b.jpg"
+							src="https://api.dicebear.com/10.x/landscape/png?seed=fallback&size=96"
 							alt=""
 							width={48}
 							height={48}
 							className="size-full object-cover"
-							unoptimized
 						/>
 					</div>
 					<Column
@@ -104,7 +103,6 @@ export function ProjectsBlock({ projects = [] }: ProjectsBlockProps) {
 								width={48}
 								height={48}
 								className={`size-full object-cover ${exp.invert ? "invert-100" : ""}`}
-								unoptimized
 							/>
 						</div>
 						<Column

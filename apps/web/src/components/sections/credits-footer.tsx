@@ -17,6 +17,7 @@ export default function CreditsFooter({ id }: { id: string }) {
 		>
 			<ImageTrail
 				threshold={60}
+				repeatChildren={1}
 				keyframes={{ opacity: [0, 1, 1, 0], scale: [1, 1, 0] }}
 				keyframesOptions={{
 					opacity: { duration: 1, times: [0, 0.001, 0.9, 1] },

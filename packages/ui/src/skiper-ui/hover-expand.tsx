@@ -1,69 +1,25 @@
 "use client";
 
-import { AnimatePresence, domAnimation, LazyMotion, m } from "framer-motion";
-import Image from "next/image";
-
-import { memo, useCallback, useState } from "react";
-import "swiper/swiper.css";
 import { cn } from "@homepage/ui/lib/utils";
+import { AnimatePresence, domAnimation, LazyMotion, m } from "motion/react";
+import Image from "next/image";
+import { memo, useCallback, useState } from "react";
 
-const images = [
-	{
-		src: "/images/x.com/13.jpeg",
-		alt: "Illustrations by my fav AarzooAly",
-		code: "# 23",
-	},
-	{
-		src: "/images/x.com/32.jpeg",
-		alt: "Illustrations by my fav AarzooAly",
-		code: "# 23",
-	},
-	{
-		src: "/images/x.com/20.jpeg",
-		alt: "Illustrations by my fav AarzooAly",
-		code: "# 23",
-	},
-	{
-		src: "/images/x.com/21.jpeg",
-		alt: "Illustrations by my fav AarzooAly",
-		code: "# 23",
-	},
-	{
-		src: "/images/x.com/19.jpeg",
-		alt: "Illustrations by my fav AarzooAly",
-		code: "# 23",
-	},
-	{
-		src: "/images/x.com/1.jpeg",
-		alt: "Illustrations by my fav AarzooAly",
-		code: "# 23",
-	},
-	{
-		src: "/images/x.com/2.jpeg",
-		alt: "Illustrations by my fav AarzooAly",
-		code: "# 23",
-	},
-	{
-		src: "/images/x.com/3.jpeg",
-		alt: "Illustrations by my fav AarzooAly",
-		code: "# 23",
-	},
-	{
-		src: "/images/x.com/4.jpeg",
-		alt: "Illustrations by my fav AarzooAly",
-		code: "# 23",
-	},
-];
+export interface HoverExpandImage {
+	src: string;
+	alt: string;
+	code: string;
+}
 
-const CARD_ACTIVE = { width: "24rem", height: "24rem" } as const;
-const CARD_INACTIVE = { width: "5rem", height: "24rem" } as const;
 const CARD_TRANSITION = { duration: 0.15, ease: "easeInOut" } as const;
 
 interface CardItemProps {
-	image: { src: string; alt: string; code: string };
+	image: HoverExpandImage;
 	isActive: boolean;
 	index: number;
 	onActivate: (index: number) => void;
+	activeGrow: number;
+	height: string;
 }
 
 const CardItem = memo(function CardItem({
@@ -71,22 +27,33 @@ const CardItem = memo(function CardItem({
 	isActive,
 	index,
 	onActivate,
+	activeGrow,
+	height,
 }: CardItemProps) {
 	const handleActivate = useCallback(
 		() => onActivate(index),
 		[onActivate, index],
 	);
+
 	return (
 		<m.div
 			role="button"
-			className="relative cursor-pointer overflow-hidden rounded-[20px]"
-			animate={isActive ? CARD_ACTIVE : CARD_INACTIVE}
+			tabIndex={0}
+			aria-label={image.alt}
+			aria-pressed={isActive}
+			className="relative min-w-0 cursor-pointer overflow-hidden rounded-[20px] outline-none focus-visible:ring-2 focus-visible:ring-foreground/40"
+			style={{ flexBasis: 0, flexShrink: 1, height }}
+			animate={{ flexGrow: isActive ? activeGrow : 1 }}
 			transition={CARD_TRANSITION}
 			onClick={handleActivate}
-			onKeyDown={(e) => {
-				if (e.key === "Enter" || e.key === " ") handleActivate();
-			}}
+			onFocus={handleActivate}
 			onMouseEnter={handleActivate}
+			onKeyDown={(e) => {
+				if (e.key === "Enter" || e.key === " ") {
+					e.preventDefault();
+					handleActivate();
+				}
+			}}
 		>
 			<AnimatePresence>
 				{isActive && (
@@ -115,49 +82,53 @@ const CardItem = memo(function CardItem({
 				fill
 				className="object-cover"
 				alt={image.alt}
-				sizes="(max-width: 768px) 100vw, 384px"
+				sizes="(max-width: 768px) 46vw, 360px"
 			/>
 		</m.div>
 	);
 });
 
-const Skiper52 = () => {
-	return (
-		<div className="flex h-full w-full items-center justify-center overflow-hidden bg-[#f5f4f3]">
-			<HoverExpand_001 className="" images={images} />
-		</div>
-	);
-};
+export interface HoverExpandProps {
+	images: HoverExpandImage[];
+	className?: string;
+	/** Height of the strip. Default: `18rem` */
+	height?: string;
+	/**
+	 * How much wider the expanded card grows relative to a collapsed one.
+	 * With 8 cards, `6` makes the active card ~46% of the strip. Default: `6`
+	 */
+	activeGrow?: number;
+}
 
-export { Skiper52 };
-
-const HoverExpand_001 = ({
+function HoverExpand({
 	images,
 	className,
-}: {
-	images: { src: string; alt: string; code: string }[];
-	className?: string;
-}) => {
+	height = "18rem",
+	activeGrow = 6,
+}: HoverExpandProps) {
 	const [activeImage, setActiveImage] = useState<number | null>(0);
+
+	if (images.length === 0) {
+		return null;
+	}
 
 	return (
 		<LazyMotion features={domAnimation}>
 			<m.div
 				initial={{ opacity: 0, y: 20 }}
 				animate={{ opacity: 1, y: 0 }}
-				transition={{
-					duration: 0.3,
-					delay: 0.5,
-				}}
-				className={cn("relative w-full max-w-6xl", className)}
+				transition={{ duration: 0.3, delay: 0.2 }}
+				className={cn("relative w-full", className)}
 			>
-				<div className="flex w-full items-center justify-center gap-1">
+				<div className="flex w-full items-stretch gap-1">
 					{images.map((image, index) => (
 						<CardItem
 							key={image.src}
+							activeGrow={activeGrow}
+							height={height}
 							image={image}
-							isActive={activeImage === index}
 							index={index}
+							isActive={activeImage === index}
 							onActivate={setActiveImage}
 						/>
 					))}
@@ -165,20 +136,17 @@ const HoverExpand_001 = ({
 			</m.div>
 		</LazyMotion>
 	);
-};
+}
 
-export { HoverExpand_001 };
+export { HoverExpand, HoverExpand as HoverExpand_001 };
 
 /**
- * Skiper 52 HoverExpand_001 — React + Framer Motion
- * Illustrations by AarzooAly - https://x.com/AarzooAly
+ * Skiper 52 HoverExpand_001 — React + Motion
  *
  * License & Usage:
  * - Free to use and modify in both personal and commercial projects.
  * - Attribution to Skiper UI is required when using the free version.
  * - No attribution required with Skiper UI Pro.
- *
- * Feedback and contributions are welcome.
  *
  * Author: @gurvinder-singh02
  * Website: https://gxuri.me

@@ -82,10 +82,19 @@ function collectNumericExtents(
 	}
 
 	if (minValue === Number.POSITIVE_INFINITY) {
-		return { minValue: 0, maxValue: 100 };
+		return { minValue: 0, maxValue: 0 };
 	}
 
 	return { minValue, maxValue };
+}
+
+/**
+ * Breathing room above the tallest visible value so the series never touches the
+ * plot ceiling: ~10% of the peak, never less than 2 units. Derived from the data —
+ * there is no fixed axis maximum anywhere.
+ */
+function yAxisHeadroom(peak: number): number {
+	return Math.max(2, Math.round(peak * 0.1));
 }
 
 function resolveTimeSeriesYDomain(
@@ -93,15 +102,14 @@ function resolveTimeSeriesYDomain(
 	dataKeys: string[],
 	yScaleDomainMax: number | undefined,
 ): [number, number] {
-	if (yScaleDomainMax != null && yScaleDomainMax > 0) {
-		return [0, yScaleDomainMax * 1.1];
-	}
-
 	const { minValue, maxValue } = collectNumericExtents(data, dataKeys);
+	const peak = Math.max(
+		yScaleDomainMax != null && yScaleDomainMax > 0 ? yScaleDomainMax : maxValue,
+		0,
+	);
 
 	if (minValue >= 0) {
-		const top = maxValue <= 0 ? 100 : maxValue;
-		return [0, top];
+		return [0, (peak || 1) + yAxisHeadroom(peak)];
 	}
 
 	return [minValue, maxValue];
@@ -337,7 +345,7 @@ function TimeSeriesChartCore({
 
 	const yScale = getPrimaryYScale(
 		yScales,
-		scaleLinear({ range: [innerHeight, 0], domain: [0, 100], nice: true }),
+		scaleLinear({ range: [innerHeight, 0], domain: [0, 1], nice: true }),
 	);
 
 	const dateLabels = visiblePlotData.map((d) =>

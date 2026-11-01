@@ -51,8 +51,12 @@ export default function SiteHeader() {
 					<Text variant="label-default-l" className="text-muted-foreground">
 						{getDate()}
 					</Text>
-					<Flex fit overflow="hidden" className="roudned-full">
-						<StatusIndicator color="orange" className="rounded-full" size="m" />
+					<Flex fit overflow="hidden">
+						<StatusIndicator
+							color="orange"
+							className="rounded-none"
+							size="m"
+						/>
 					</Flex>
 				</Flex>
 				<Flex className={bitcountFont.className}>

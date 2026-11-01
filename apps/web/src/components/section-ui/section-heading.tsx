@@ -29,7 +29,7 @@ export function SectionText({ children }: SectionTextProps) {
 		<Text
 			variant="label-default-xl"
 			onBackground="neutral-weak"
-			className="font-medium leading-relaxed opacity-70"
+			className="font-medium leading-relaxed opacity-85"
 		>
 			<b> {children}</b>
 		</Text>

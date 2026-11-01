@@ -1,5 +1,4 @@
 "use client";
-("use memo");
 
 import { Button } from "@homepage/ui/components/button";
 import { cn } from "@homepage/ui/lib/utils";
@@ -11,8 +10,6 @@ import WavesurferPlayer from "@/components/audio-wave/audio-wave";
 export interface WavePlayerProps {
 	/** Audio source URL */
 	src: string;
-	/** Optional title shown above the waveform */
-	title?: string;
 	/** Initial volume (0–1) */
 	defaultVolume?: number;
 	/** Audio bar color. Accepts any CSS value including var(--*) tokens @default "var(--muted-foreground)" */
@@ -69,38 +66,10 @@ export function WavePlayer({
 
 	const [isReady, setIsReady] = React.useState(false);
 	const [isPlaying, setIsPlaying] = React.useState(false);
-	const volumeRef = React.useRef(defaultVolume);
-	const isMutedRef = React.useRef(false);
 	const [duration, setDuration] = React.useState(0);
 	const [currentTime, setCurrentTime] = React.useState(0);
 
 	const togglePlay = () => wavesurferRef.current?.playPause();
-
-	const _restart = () => {
-		if (!wavesurferRef.current || !isReady) return;
-		wavesurferRef.current.setTime(0);
-		wavesurferRef.current.play();
-	};
-
-	const _handleVolume = (v: number | readonly number[]) => {
-		const value = Array.isArray(v) ? v[0] : v;
-		volumeRef.current = value;
-		isMutedRef.current = value === 0;
-		wavesurferRef.current?.setVolume(value);
-	};
-
-	const _toggleMute = () => {
-		if (!wavesurferRef.current) return;
-		const next = !isMutedRef.current;
-		isMutedRef.current = next;
-		wavesurferRef.current.setVolume(next ? 0 : volumeRef.current);
-	};
-
-	const _handleSeek = (v: number | readonly number[]) => {
-		if (!wavesurferRef.current || !isReady) return;
-		const value = Array.isArray(v) ? v[0] : v;
-		wavesurferRef.current.seekTo(value);
-	};
 
 	const handleReady = (ws: WaveSurfer) => {
 		wavesurferRef.current = ws;
@@ -148,10 +117,6 @@ export function WavePlayer({
 		setDuration(0);
 	};
 
-	// ── Derived
-	const _progress = duration > 0 ? currentTime / duration : 0;
-
-	// ── Render
 	return (
 		<div
 			className={cn(
@@ -160,25 +125,7 @@ export function WavePlayer({
 			)}
 		>
 			<div className="flex w-full flex-row-reverse content-center items-center justify-center gap-4 border-0 px-12 py-4">
-				{/* {title && (
-          <p className="text-sm font-medium text-foreground truncate">
-            {title}
-          </p>
-        )} */}
 				<div className="flex items-center gap-1">
-					{/* <Slider
-            className="flex-1"
-            value={[progress]}
-            min={0}
-            max={1}
-            step={0.001}
-            disabled={!isReady}
-            onValueChange={handleSeek}
-          /> */}
-					{/* <span className="text-[11px] tabular-nums text-muted-foreground w-fit shrink-0">
-            {formatTime(currentTime)}
-          </span>
-          • */}
 					<span className="w-fit shrink-0 text-right text-[13px] text-foreground tabular-nums">
 						{formatTime(duration - currentTime)}
 					</span>
@@ -223,38 +170,6 @@ export function WavePlayer({
 					>
 						{isPlaying ? <Pause size={17} /> : <Play size={17} />}
 					</Button>
-					{/*  <div className="flex items-center gap-1.5">
-             <Button
-              size="icon"
-              variant="ghost"
-              className="h-8 w-8 text-muted-foreground hover:text-foreground"
-              disabled={!isReady}
-              onClick={restart}
-              aria-label="Restart"
-            >
-              <RotateCcw size={15} />
-            </Button> 
-          </div>
-*/}
-					{/* <div className="flex items-center gap-2 w-36">
-             <Button
-              size="icon"
-              variant="ghost"
-              className="h-7 w-7 shrink-0 text-muted-foreground hover:text-foreground"
-              onClick={toggleMute}
-              aria-label={isMuted ? "Unmute" : "Mute"}
-            >
-              {isMuted ? <VolumeX size={15} /> : <Volume2 size={15} />}
-            </Button>
-            <Slider
-              value={[isMuted ? 0 : volume]}
-              min={0}
-              max={1}
-              step={0.01}
-              onValueChange={handleVolume}
-              aria-label="Volume"
-            /> 
-          </div>*/}
 				</div>
 			</div>
 		</div>

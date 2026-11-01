@@ -24,7 +24,8 @@ export default function Providers({ children }: { children: React.ReactNode }) {
 					<NextThemesProvider
 						attribute={["class", "data-theme"]}
 						defaultTheme="light"
-						enableSystem
+						forcedTheme="light"
+						enableSystem={false}
 						disableTransitionOnChange
 					>
 						<LazyMotion features={domAnimation}>

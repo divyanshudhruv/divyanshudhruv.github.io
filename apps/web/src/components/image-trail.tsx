@@ -4,12 +4,12 @@
 
 import { cn } from "@homepage/ui/lib/utils";
 import type { AnimationOptions, DOMKeyframesDefinition } from "motion";
-import { useAnimate } from "motion/react";
+import { useAnimate, useReducedMotion } from "motion/react";
 import React, {
 	type ElementType,
 	type HTMLAttributes,
 	useEffect,
-	useMemo,
+	useState,
 } from "react";
 
 interface ImageTrailProps extends HTMLAttributes<HTMLDivElement> {
@@ -115,8 +115,29 @@ const ImageTrail = ({
 	const cachedMousePos = React.useRef({ x: 0, y: 0 });
 	const [containerRef, animate] = useAnimate();
 	const zIndices = React.useRef<number[]>([]);
+	const reduceMotion = useReducedMotion();
+	const [isVisible, setIsVisible] = useState(false);
 
 	const clampedIntensity = Math.max(0.0001, Math.min(1, intensity));
+
+	const shouldRender = isVisible && !reduceMotion;
+	const itemsCount = shouldRender ? repeatChildren : 0;
+
+	useEffect(() => {
+		const node = containerRef?.current;
+		if (!node) return;
+		const observer = new IntersectionObserver(
+			([entry]) => {
+				if (entry.isIntersecting) {
+					setIsVisible(true);
+					observer.disconnect();
+				}
+			},
+			{ rootMargin: "200px" },
+		);
+		observer.observe(node);
+		return () => observer.disconnect();
+	}, [containerRef]);
 
 	useEffect(() => {
 		allImages.current = containerRef?.current?.querySelectorAll(
@@ -127,9 +148,10 @@ const ImageTrail = ({
 			{ length: allImages.current.length },
 			(_, index) => index,
 		);
-	}, [containerRef]);
+	}, [containerRef, itemsCount]);
 
 	const handleMouseMove = (e: React.MouseEvent) => {
+		if (!shouldRender || !allImages.current?.length) return;
 		const containerRect = containerRef?.current?.getBoundingClientRect();
 		const mousePos = {
 			x: e.clientX - (containerRect?.left || 0),
@@ -218,7 +240,7 @@ const ImageTrail = ({
 			ref={containerRef}
 			{...props}
 		>
-			{Array.from({ length: repeatChildren }).map((_, i) => (
+			{Array.from({ length: itemsCount }).map((_, i) => (
 				<React.Fragment key={i}>{children}</React.Fragment>
 			))}
 		</ElementTag>

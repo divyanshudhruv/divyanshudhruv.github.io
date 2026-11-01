@@ -64,7 +64,7 @@ export default function TimerSection({ id }: { id: string }) {
 			gap={0.5}
 		>
 			<Flex fillWidth paddingBottom={2}>
-				<hr className="w-full text-taupe-900" />
+				<hr className="w-full border-border" />
 			</Flex>
 			<Text
 				className="font-body font-normal text-foreground/80 text-lg"
@@ -76,8 +76,6 @@ export default function TimerSection({ id }: { id: string }) {
 				<TimerIcon loading={true} />
 				<TimerDisplay time={session.formattedTime.display} />
 			</TimerRoot>
-			<hr />
-			<hr />
 			<Text
 				className="font-body font-normal text-foreground/80 text-lg"
 				align="center"
@@ -89,7 +87,7 @@ export default function TimerSection({ id }: { id: string }) {
 				<TimerDisplay time={formatTotalTime(totalTime)} />
 			</TimerRoot>
 			<Flex fillWidth paddingTop={2}>
-				<hr className="w-full text-taupe-900" />
+				<hr className="w-full border-border" />
 			</Flex>
 		</Flex>
 	);

@@ -33,8 +33,6 @@ interface LensProps {
 	ariaLabel?: string;
 }
 
-("use memo");
-
 export function Lens({
 	children,
 	zoomFactor = 1.3,

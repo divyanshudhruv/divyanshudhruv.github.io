@@ -7,5 +7,4 @@ export type InsightsDay = {
 
 export interface InsightsResponse {
 	data: InsightsDay[];
-	meta: { isFallback: boolean };
 }
