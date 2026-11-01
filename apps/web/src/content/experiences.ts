@@ -47,6 +47,13 @@ export const experiences: Experience[] = [
 
 export const education: Experience[] = [
 	{
+		company: "Stealth",
+		role: "College / University",
+		logo: "https://api.dicebear.com/10.x/shapes/png?seed=stealth&size=96",
+		startDate: "Jun 26",
+		endDate: "Now",
+	},
+	{
 		company: "Y Combinator",
 		role: "Startup School 2k26",
 		logo: "https://cdn.freelogovectors.net/wp-content/uploads/2021/02/y-combinator-logo-freelogovectors.net_.png",

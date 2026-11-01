@@ -45,7 +45,7 @@ export function StackButton({
 				fitWidth
 				fitHeight
 				className={cn(
-					"h-8 rounded-lg bg-border p-1.5 font-medium text-foreground text-xs",
+					"h-8 rounded-lg bg-border p-1.5 font-medium text-foreground",
 					"transition-colors duration-200 ease-out",
 					"hover:bg-black/10 dark:hover:bg-black/30",
 				)}
@@ -65,7 +65,7 @@ export function StackButton({
 					maxHeight={1.5}
 					onError={() => setUseOverride(true)}
 				/>
-				<span className="text-foreground">{label}</span>
+				<span className="text-foreground opacity-[0.715]">{label}</span>
 			</Row>
 		</a>
 	);

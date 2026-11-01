@@ -14,6 +14,7 @@ const contentSecurityPolicy = [
 		"script-src 'self' 'unsafe-inline'",
 		isDev ? "'unsafe-eval'" : "",
 		"https://us-assets.i.posthog.com",
+		"https://va.vercel-scripts.com",
 	]
 		.filter(Boolean)
 		.join(" "),
@@ -27,6 +28,8 @@ const contentSecurityPolicy = [
 		"https://us.posthog.com",
 		"https://app.posthog.com",
 		"https://*.supabase.co",
+		"https://va.vercel-scripts.com",
+		"https://vitals.vercel-insights.com",
 		isDev ? "ws: wss:" : "",
 	]
 		.filter(Boolean)
