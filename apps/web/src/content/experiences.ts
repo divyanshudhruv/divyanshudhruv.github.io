@@ -4,7 +4,7 @@ export const experiences: Experience[] = [
 	{
 		company: "Dopler",
 		role: "Summer Intern",
-		logo: "https://media.licdn.com/dms/image/v2/D4D0BAQGAnV2jtngGYA/company-logo_200_200/B4DZ9p9kKNJ4AI-/0/1784189174718/dopler_app_logo?e=1785974400&v=beta&t=ryiXje6ShWipcflsLvq-s3aw0PZ9zUSpRfxBzchOmt4",
+		logo: "/dopler.jpeg",
 		url: "#",
 		startDate: "Jul 26",
 		endDate: "Now",
@@ -30,7 +30,7 @@ export const experiences: Experience[] = [
 	{
 		company: "Next Bench",
 		role: "Software Engineer",
-		logo: "https://media.licdn.com/dms/image/v2/D560BAQFyPNfJhr3kZw/company-logo_200_200/B56Zs1v9oTKIAE-/0/1766133325738?e=1785974400&v=beta&t=sZGKaoUOfjozw43CXcGLd5uLutufOl6q6aYPJMoI920",
+		logo: "/next-bench.jpeg",
 		url: "https://nextbench.school",
 		startDate: "Feb 25",
 		endDate: "Jan 26",

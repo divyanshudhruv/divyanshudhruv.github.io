@@ -21,7 +21,7 @@ export default function ProjectsSection({ id }: { id: string }) {
 			<Column fillWidth marginTop={1}>
 				<ProjectsBlock projects={projectsData} />
 			</Column>
-			<Flex fillWidth marginTop={1}>
+			{/* <Flex fillWidth marginTop={1}>
 				<HoverExpand_001
 					images={projectsData.map((p) => ({
 						src: p.imageUrl ?? "",
@@ -29,10 +29,10 @@ export default function ProjectsSection({ id }: { id: string }) {
 						code: p.title,
 					}))}
 				/>{" "}
-			</Flex>{" "}
-			<Flex fillWidth marginTop={1}>
+			</Flex>{" "} */}
+			{/* <Flex fillWidth marginTop={1}>
 				<ProjectCard />
-			</Flex>
+			</Flex> */}
 			<ActionRow
 				buttons={[
 					{

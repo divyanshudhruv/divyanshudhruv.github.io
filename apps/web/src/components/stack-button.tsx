@@ -40,13 +40,13 @@ export function StackButton({
 			href={url}
 			target="_blank"
 			rel="noopener noreferrer"
-			className="flex h-fit w-fit"
+			className="flex h-fit w-fit text-foreground no-underline"
 		>
 			<Row
 				fitWidth
 				fitHeight
 				className={cn(
-					"h-[32px] rounded-lg border-2 bg-border p-1.5 transition-all hover:bg-taupe-300",
+					"h-[32px] rounded-lg border-2 bg-border p-1.5 font-medium text-foreground text-xs transition-all hover:border-foreground/20 hover:bg-muted dark:hover:bg-accent-foreground/10",
 				)}
 				padding={0.25}
 				gap={0.5}
@@ -64,7 +64,7 @@ export function StackButton({
 					maxHeight={1.5}
 					onError={() => setUseOverride(true)}
 				/>
-				{label}
+				<span className="text-foreground">{label}</span>
 			</Row>
 		</a>
 	);

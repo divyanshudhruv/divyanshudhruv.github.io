@@ -8,7 +8,7 @@ type ProgressiveBlurProps = {
 
 const ProgressiveBlur = ({
 	className = "",
-	backgroundColor = "#f5f4f3",
+	backgroundColor = "var(--background)",
 	position = "top",
 	height = "150px",
 	blurAmount = "4px",

@@ -70,12 +70,9 @@ export default function HeroSection({ id }: { id: string }) {
 					/>
 				</div>
 			</Flex>
-			<Inline
-				className="wrap-break-word font-display font-normal font-s text-foreground opacity-90"
-				style={{ fontWeight: "500" }}
-			>
+			<Inline className="wrap-break-word font-display font-normal font-s text-foreground opacity-90">
 				<>
-					Hi I'm Divyanshu Dhruv — upcoming intern at{" "}
+					Hi I'm Divyanshu Dhruv — intern at{" "}
 					<span className="text-muted-foreground">
 						Dopler. Previously at Next Bench.
 					</span>
@@ -118,7 +115,9 @@ export default function HeroSection({ id }: { id: string }) {
 					<WavePlayer
 						src="/struct.mp3"
 						waveHeight={28}
-						className="h-[44px] w-full rounded-full border border-border bg-accent bg-linear-to-br from-white/80 to-muted shadow-[0_2px_2px_-1px_rgba(0,0,0,0.1)]"
+						waveColor="var(--muted-foreground)"
+						progressColor="var(--foreground)"
+						className="h-[44px] w-full rounded-full border border-border bg-transparent bg-linear-to-br from-background/60 to-muted/50 shadow-[0_2px_2px_-1px_rgba(0,0,0,0.1)] dark:from-accent/60 dark:to-muted/60"
 					/>
 				</Flex>
 			</Flex>

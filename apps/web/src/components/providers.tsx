@@ -22,7 +22,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
 			<ToastProvider>
 				<IconProvider icons={iconLibrary}>
 					<NextThemesProvider
-						attribute="class"
+						attribute={["class", "data-theme"]}
 						defaultTheme="light"
 						enableSystem
 						disableTransitionOnChange

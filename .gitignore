@@ -55,6 +55,14 @@ temp
 
 # Architecture docs (internal, not for commit)
 ARCHITECTURE.md
+AUDIT.md
+
+# Local test artifacts
+.playwright-mcp/
+
+# Parked / unused files
+apps/web/public/slate.svg
+apps/web/src/components/theme-toggle.tsx
 
 .agents
 

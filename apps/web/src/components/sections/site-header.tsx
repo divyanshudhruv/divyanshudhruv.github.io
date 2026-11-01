@@ -2,7 +2,7 @@
 
 import { Column, Flex, StatusIndicator, Text } from "@once-ui-system/core";
 import { DotGothic16 } from "next/font/google";
-import { useCallback } from "react";
+// import { ThemeToggle } from "@/components/theme-toggle";
 import { getDate } from "@/lib/get-date";
 
 const bitcountFont = DotGothic16({
@@ -62,6 +62,9 @@ export default function SiteHeader() {
 				</Flex>
 			</Column>
 			<Column vertical="end" horizontal="end" fillHeight>
+				{/* <Flex horizontal="end" vertical="center" fitWidth className="h-6">
+					<ThemeToggle />
+				</Flex> */}
 				<Flex
 					className={`${bitcountFont.className} hidden md:flex`}
 					direction="row"

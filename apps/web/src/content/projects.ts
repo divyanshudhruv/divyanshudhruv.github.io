@@ -12,6 +12,22 @@ import type { Projects } from "@/components/projects-block";
 
 export const projectsData: Projects[] = [
 	{
+		title: "oev",
+		description:
+			"An 184M-parameter non-multilingual decision engine delivering calibrated distributions from one 22 ms forward pass while staying fully local and deterministic.",
+		imageUrl: "/oev.png",
+		invert: false,
+		date: new Date("2026-09-01"),
+	},
+	{
+		title: "slate",
+		description:
+			"Browser-style tabs for every Windows app — a lightweight window manager that brings pinned, grouped and switchable tabs to any application.",
+		imageUrl: "/slateicon.png",
+		invert: false,
+		date: new Date("2026-10-01"),
+	},
+	{
 		title: "openmem",
 		description:
 			"A local-first screen-to-memory system that lets you capture and organize your thoughts from your screen, webpages, bookmarks, and other sources.",
@@ -55,18 +71,24 @@ export const projectsData: Projects[] = [
 		title: "cummand",
 		description:
 			"A command-line interface tool that securely tunnels your local development server to the public internet using custom, memorable aliases for seamless collaboration and testing.",
-		imageUrl:
-			"https://i.pinimg.com/1200x/93/44/25/934425bed14cbcd50626412e20fd564d.jpg",
+		imageUrl: "/cummand.png",
 		repoUrl: "https://github.com/divyanshudhruv/cummand",
 		invert: false,
 		date: new Date("2026-03-15"),
 	},
 	{
+		title: "silo",
+		description:
+			"A zero-infrastructure, local-first version manager featuring a streamlined CLI optimized for rapid iteration and seamless version switching across projects.",
+		imageUrl: "/silo.png",
+		invert: false,
+		date: new Date("2026-06-01"),
+	},
+	{
 		title: "spojt",
 		description:
 			"The Atomic UI Registry for NextJS: a comprehensive collection of production-ready, reusable interface components designed to accelerate modern web development with React, TypeScript, and Tailwind CSS.",
-		imageUrl:
-			"https://i.pinimg.com/736x/0f/e9/dd/0fe9ddc9407cbdda72ad73cae04a3eb7.jpg",
+		imageUrl: "/spojt.png",
 		repoUrl: "https://github.com/basalt3/spojt",
 		date: new Date("2026-04-01"),
 	},
